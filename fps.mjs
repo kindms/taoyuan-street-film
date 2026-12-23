@@ -1,0 +1,5 @@
+// 量每個分鏡的流暢度（1080p）
+import { chromium } from 'playwright-core'; import { pathToFileURL } from 'url';
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+p.on('pageerror', e => console.log('ERR', e.message)); await p.goto(pathToFileURL('index.html').href); await p.waitForFunction('window.__film');
+for (const t of [15.6, 16, 16.4, 16.9, 17.2, 17.6, 18, 18.35]) console.log(t, await p.evaluate(async t => { __film.seek(t); await new Promise(r => setTimeout(r, 700)); const a = []; let l = performance.now(); await new Promise(r => { const f = n => { a.push(n - l); l = n; a.length > 110 ? r() : requestAnimationFrame(f); }; requestAnimationFrame(f); }); a.shift(); const s = [...a].sort((x, y) => x - y); return { fps: Math.round(1000 / (a.reduce((x, y) => x + y) / a.length)), 最慢格ms: Math.round(s.at(-1)), 畫質: __film.info().quality }; }, t)); await b.close();

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>吉昌街口的黃昏</title>
+<meta name="description" content="桃園國際路與吉昌街口，從下午三點半到入夜的動態街景。">
+<meta property="og:type" content="website"><meta property="og:title" content="吉昌街口的黃昏｜桃園旌旗教會"><meta property="og:description" content="從下午三點半到入夜，看教會街口的夕陽、滿月和燈火。">
+<meta property="og:url" content="https://kindms.github.io/taoyuan-street-film/"><meta property="og:image" content="https://kindms.github.io/taoyuan-street-film/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#141c33;color:#fff;font:16px/1.5 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+#veil{position:fixed;inset:0;background:#05070f;opacity:0;pointer-events:none}
+#title{position:fixed;inset:0;display:grid;place-content:center;text-align:center;opacity:0;pointer-events:none;text-shadow:0 2px 24px #000a}#title h1{font-size:clamp(36px,6.4vw,92px);font-weight:700;line-height:1.15}#title p{font-size:clamp(16px,1.7vw,24px);margin-top:12px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#141c33;transition:opacity .8s;pointer-events:none}.ready #load{opacity:0}
+#fail{position:fixed;inset:0;display:grid;place-items:center;background:#141c33;padding:24px;text-align:center;z-index:5}#fail[hidden]{display:none}
+#ui{position:fixed;inset:0;pointer-events:none;transition:opacity .7s;text-shadow:0 1px 10px #0009}#ui.off{opacity:0}
+#ui.off~*{cursor:none}
+header::before{content:"";position:absolute;inset:-60px -140px -50px -60px;background:radial-gradient(closest-side,#0a102666,#0000);z-index:-1}
+header{position:absolute;top:max(22px,env(safe-area-inset-top));left:max(24px,env(safe-area-inset-left))}
+#clock{font-size:clamp(40px,6vw,68px);line-height:1;font-weight:300;font-variant-numeric:tabular-nums}
+#phase{font-size:20px;margin-top:6px}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:56px max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:linear-gradient(#0000,#0009);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 16px;align-items:center}
+.bar>*{pointer-events:auto}#ui.off .bar>*{pointer-events:none}
+button{font:inherit;color:#fff;background:#0f162a8c;border:0;min-height:44px;padding:0 16px;border-radius:6px;cursor:pointer}
+button:hover{background:#1f2a48c9}button[aria-pressed=true]{background:#fff;color:#141c33;text-shadow:none}
+:focus-visible{outline:3px solid #ffc27a;outline-offset:2px}
+#play{width:48px;height:48px;padding:0;display:grid;place-items:center}#play svg{width:22px;height:22px;fill:currentColor}#play[data-on=true] .a,#play[data-on=false] .b{display:none}
+.track{position:relative;height:44px}
+.track::before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:linear-gradient(90deg,#7fb0dc,#cfd8d6 25%,#ffc67d 42%,#ff8646 55%,#a4527a 66%,#2b3468 80%,#10162f);box-shadow:0 0 0 1px #0004}
+#mark{position:absolute;top:27px;transform:translateX(-50%);font-size:13px;white-space:nowrap;pointer-events:none}
+input[type=range]{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:44px;background:none;cursor:pointer}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0009}
+input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff}
+.views{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:480px){button{padding:0 12px}.views button{flex:1}}
+</style></head><body>
+<canvas id="view" aria-label="桃園國際路與吉昌街口，從下午三點半到入夜的動態街景"></canvas>
+<div id="title"><h1>吉昌街口的黃昏</h1><p>桃園旌旗教會　國際路一段</p></div>
+<div id="veil"></div>
+<div id="ui"><header><div id="clock">15:30</div><div id="phase">午後</div></header>
+<div class="bar"><button id="play" aria-label="暫停"><svg viewBox="0 0 24 24"><path class="a" d="M7 4l13 8-13 8z"/><path class="b" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<div class="track"><input id="scrub" type="range" min="15.5" max="18.5" step="0.0167" value="15.5" aria-label="時間"><span id="mark">日落 17:10</span></div>
+<button id="full">全螢幕</button>
+<div class="views"><button data-v="film">導演版</button><button data-v="cross">路口</button><button data-v="church">教會</button><button data-v="sunset">夕陽</button></div></div></div>
+<div id="load">正在佈置街景</div>
+<div id="fail" hidden>這台裝置的瀏覽器沒有開啟 3D 繪圖，請改用新版 Chrome、Edge 或 Safari 開啟。</div>
+<script>/*BUNDLE*/</script></body></html>
